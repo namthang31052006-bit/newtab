@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga Collection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#maincontent" class="skip-link">Skip to Main Content</a>
+
+  <header>
+    <h1>Top 5 Manga of All Time</h1>
+    <nav class="navbar">
+      <ul>
+        <li><a href="#onepiece">One Piece</a></li>
+        <li><a href="#naruto">Naruto</a></li>
+        <li><a href="#aot">Attack on Titan</a></li>
+        <li><a href="#deathnote">Death Note</a></li>
+        <li><a href="#dragonball">Dragon Ball</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="maincontent">
+    <div id="image">
+      Hover over an image below to display here.
+    </div>
+
+    <div class="grid">
+      <section id="onepiece">
+        <h2>One Piece (1997)</h2>
+        <img src="images/onepiece.jpg" alt="One Piece cover" onmouseover="upDate(this)" onmouseleave="undo()">
+        <p>Cau chuyen ve Luffy va hanh trinh tro thanh Vua Hai Tac.</p>
+      </section>
+
+      <section id="naruto">
+        <h2>Naruto (1999)</h2>
+        <img src="images/naruto.jpg" alt="Naruto cover" onmouseover="upDate(this)" onmouseleave="undo()">
+        <p>Hanh trinh cua Naruto tu mot cau be bi ghet bo den Hokage.</p>
+      </section>
+    </div>
+
+    <div class="flex">
+      <section id="aot">
+        <h2>Attack on Titan (2009)</h2>
+        <img src="images/aot.jpg" alt="Attack on Titan cover" onmouseover="upDate(this)" onmouseleave="undo()">
+        <p>Cuoc chien sinh ton giua loai nguoi va Titan.</p>
+      </section>
+
+      <section id="deathnote">
+        <h2>Death Note (2003)</h2>
+        <img src="images/deathnote.jpg" alt="Death Note cover" onmouseover="upDate(this)" onmouseleave="undo()">
+        <p>Cuon so tu than va cuoc dau tri giua Light va L.</p>
+      </section>
+
+      <section id="dragonball">
+        <h2>Dragon Ball (1984)</h2>
+        <img src="images/dragonball.jpg" alt="Dragon Ball cover" onmouseover="upDate(this)" onmouseleave="undo()">
+        <p>Cuoc phieu luu cua Goku va nhung tran chien huyen thoai.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NamThang - Manga Project</p>
+  </footer>
+
+  <script>
+    function upDate(previewPic) {
+      console.log("Mouse over image:", previewPic.alt);
+
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.textContent = previewPic.alt;
+    }
+
+    function undo() {
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.textContent = "Hover over an image below to display here.";
+    }
+  </script>
+</body>
+</html>
